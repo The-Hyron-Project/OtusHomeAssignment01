@@ -10,6 +10,7 @@ public class BrowserChromeOptions implements IBrowserSettings {
   public AbstractDriverOptions settings() {
     ChromeOptions options = new ChromeOptions();
     options.addArguments("--window-size=1366,768");
+    options.addArguments("--headless=new");
     return options;
   }
 }
