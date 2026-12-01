@@ -11,6 +11,9 @@ public class BrowserChromeOptions implements IBrowserSettings {
     ChromeOptions options = new ChromeOptions();
     options.addArguments("--window-size=1366,768");
     options.addArguments("--headless=new");
+    options.addArguments("--no-sandbox");
+    options.addArguments("--disable-dev-shm-usage");
+    options.addArguments("--disable-gpu");
     return options;
   }
 }
