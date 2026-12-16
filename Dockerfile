@@ -2,7 +2,7 @@ FROM ubuntu
 
 WORKDIR /root/tests
 
-COPY ./* .
+COPY . .
 
 RUN apt-get update -y
 RUN apt-get upgrade -y
