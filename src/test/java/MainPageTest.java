@@ -20,7 +20,6 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.supplementarycalculations.SupplementaryCalculations;
-
 import io.qameta.allure.Allure;
 
 

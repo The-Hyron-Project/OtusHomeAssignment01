@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ui-tests
+specs:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: uiTests
+  template:
+    metadata:
+      labels:
+        app: ui
+    initContainers:
+      - name: uiTests
+        image: localhost:5000/ui-tests
