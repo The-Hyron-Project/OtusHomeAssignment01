@@ -2,15 +2,17 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: ui-tests
-specs:
+spec:
   replicas: 1
   selector:
     matchLabels:
-      app: uiTests
+      { app: ui }
   template:
     metadata:
       labels:
-        app: ui
-    initContainers:
-      - name: uiTests
-        image: localhost:5000/ui-tests
+        { app: ui }
+    spec:
+      containers:
+        - name: uitests
+          image: registry:5000/ui-tests
+          imagePullPolicy: IfNotPresent
