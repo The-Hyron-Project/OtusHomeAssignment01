@@ -4,10 +4,6 @@ metadata:
   name: ui-tests
 spec:
   backoffLimit: 0
-  replicas: 1
-  selector:
-    matchLabels:
-      { app: ui }
   template:
     metadata:
       labels:
@@ -18,8 +14,14 @@ spec:
         - name: uitests
           image: registry:5000/ui-tests
           imagePullPolicy: IfNotPresent
-          command: -Dbrowser.name=chrome
+          args:
+            - "-Dbrowser.name=chrome"
           volumeMounts:
             - name: allure-results
               mountPath: /allure_report
+      volumes:
+        - name: allure-results
+          hostPath:
+            path: /allure_report
+            type: DirectoryOrCreate
 
