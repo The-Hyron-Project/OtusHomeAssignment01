@@ -16,4 +16,4 @@ RUN echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http:
 RUN apt-get update -y
 RUN apt-get install google-chrome-stable -y
 
-ENTRYPOINT ["mvn", "clean", "test"]
+ENTRYPOINT ["mvn", "clean", "test", "$@"]
